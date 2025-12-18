@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI MEDIA PORTFOLIO</title>
+    <style>
+        /* --- 폰트 설정 (Paperlogy 9종) --- */
+        @font-face { font-family: 'Paperlogy'; font-weight: 100; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-1Thin.woff2') format('woff2'); }
+        @font-face { font-family: 'Paperlogy'; font-weight: 200; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-2ExtraLight.woff2') format('woff2'); }
+        @font-face { font-family: 'Paperlogy'; font-weight: 300; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-3Light.woff2') format('woff2'); }
+        @font-face { font-family: 'Paperlogy'; font-weight: 400; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2'); }
+        @font-face { font-family: 'Paperlogy'; font-weight: 500; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2'); }
+        @font-face { font-family: 'Paperlogy'; font-weight: 600; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2'); }
+        @font-face { font-family: 'Paperlogy'; font-weight: 700; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2'); }
+        @font-face { font-family: 'Paperlogy'; font-weight: 800; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2'); }
+        @font-face { font-family: 'Paperlogy'; font-weight: 900; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2'); }
+
+        /* --- 기본 설정 --- */
+        body { background-color: #000; color: #fff; font-family: "Paperlogy", sans-serif; margin: 0; padding: 0; text-align: center; overflow: hidden; }
+        #page-container { width: 100%; height: 100vh; transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1.000); }
+        section { height: 100vh; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; box-sizing: border-box; overflow: hidden; }
+
+        /* --- 1. MAIN --- */
+        #main h1 { font-size: 80px; font-weight: 800; margin: 0; letter-spacing: -2px; line-height: 1.1; }
+        #main h2 { font-size: 24px; font-weight: 300; color: #2E5CFF; margin-top: 10px; margin-bottom: 60px; letter-spacing: 1px; }
+        .menu { display: flex; flex-direction: column; gap: 5px; align-items: center; }
+        .menu-btn { position: relative; text-decoration: none; font-size: 24px; font-weight: 300; color: #666; padding: 5px 20px; border-radius: 30px; transition: color 0.3s ease, font-weight 0.3s ease; cursor: pointer; display: inline-block; }
+        .menu-btn span { position: relative; z-index: 2; }
+        .menu-btn:hover { color: #fff; font-weight: 700; }
+        .menu-btn::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(46, 92, 255, 0.4) 0%, transparent 45%); opacity: 0; transition: opacity 0.2s ease; z-index: 1; border-radius: 30px; }
+        .menu-btn:hover::before { opacity: 1; }
+
+        /* --- 2. About Me --- */
+        .about-box { width: 90%; max-width: 1600px; height: 85vh; border: 2px solid #2E5CFF; border-radius: 50px; display: flex; justify-content: space-between; align-items: center; padding: 0 8%; box-sizing: border-box; background-color: #000; text-align: left; position: relative; }
+        .about-left { flex: 1; display: flex; flex-direction: column; justify-content: center; height: 100%; position: relative; z-index: 2; }
+        .about-left h2 { font-size: 80px; font-weight: 700; margin: 0 0 50px 0; }
+        
+        .about-desc { 
+            font-size: 32px; line-height: 1.5; font-weight: 300; color: #ddd; 
+            margin-bottom: 40px; /* 버튼과의 간격 */
+        }
+        .highlight-blue { color: #2E5CFF; font-weight: 600; }
+
+        /* [NEW] 프로필 보기 버튼 스타일 */
+        .profile-btn {
+            display: inline-block; /* 버튼 크기만큼만 잡히도록 */
+            width: fit-content;
+            text-decoration: none; /* 밑줄 제거 */
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            padding: 15px 40px;
+            border: 2px solid #2E5CFF; /* 파란 테두리 */
+            border-radius: 50px; /* 둥근 캡슐 모양 */
+            transition: all 0.3s ease;
+            margin-bottom: 60px; /* 하단 로고와의 간격 확보 */
+        }
+
+        /* 프로필 버튼 마우스 오버 효과 (기존 오른쪽 버튼 효과를 여기로 이동) */
+        .profile-btn:hover {
+            background-color: #2E5CFF; /* 배경 파란색 */
+            color: #fff;
+        }
+
+        .about-footer { margin-top: 20px; position: relative; }
+        .ksu-bg { font-size: 80px; font-weight: 900; color: #111; position: absolute; top: -45px; left: -5px; z-index: -1; line-height: 1; }
+        .footer-text { font-size: 18px; color: #666; margin-top: 10px; font-weight: 400; }
+        
+        .about-right { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; }
+        
+        .process-box { 
+            border: 2px solid #2E5CFF; 
+            border-radius: 100px; 
+            width: 280px; 
+            padding: 20px 0; 
+            font-size: 28px; 
+            font-weight: 700; 
+            color: #fff; 
+            text-align: center; 
+            background-color: #000; 
+            /* transition 제거 (이제 오버 효과 없음) */
+        }
+        /* 오른쪽 버튼 Hover 효과 삭제됨 */
+        
+        .plus-icon { color: #2E5CFF; font-size: 30px; font-weight: 100; }
+
+        /* --- 3. Character Project --- */
+        .char-box { width: 90%; max-width: 1600px; height: 85vh; border: 2px solid #2E5CFF; border-radius: 50px; display: flex; background-color: #000; overflow: hidden; }
+        .char-left { width: 35%; height: 100%; border-right: 2px solid #2E5CFF; position: relative; display: flex; justify-content: center; align-items: center; background-color: #000; }
+        .slide-img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.5s ease; }
+        .slider-dots { position: absolute; bottom: 40px; display: flex; gap: 15px; z-index: 10; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background-color: #B4C7FF; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.3s ease; }
+        .dot:hover { transform: scale(1.5); }
+        .dot::after { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background-color: #2E5CFF; }
+        .dot.active::after { animation: slideFill 5s linear forwards; }
+        @keyframes slideFill { from { width: 0%; } to { width: 100%; } }
+        .char-left:hover .dot.active::after { animation-play-state: paused; }
+        .char-right { width: 65%; height: 100%; padding: 60px 60px; box-sizing: border-box; text-align: left; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+        .char-title { font-size: 36px; font-weight: 700; color: #fff; margin-bottom: 5px; }
+        .rei-gradient { background: linear-gradient(to right, #82D8F6, #2E5CFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .char-sub-title { font-size: 18px; font-weight: 700; color: #fff; margin-top: 10px; margin-bottom: 5px; }
+        .char-desc { font-size: 15px; font-weight: 300; color: #cccccc; line-height: 1.5; white-space: pre-wrap; margin-bottom: 10px; width: 100%; }
+
+        /* --- 4. Video Project --- */
+        .video-box { width: 90%; max-width: 1600px; height: 85vh; border: 2px solid #2E5CFF; border-radius: 50px; background-color: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; box-sizing: border-box; }
+        .video-title { font-size: 40px; font-weight: 700; margin-bottom: 30px; align-self: flex-start; padding-left: 20px; }
+        .video-player { width: 100%; height: auto; max-height: 80%; border-radius: 20px; outline: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        /* --- 5. Contact --- */
+        #contact { height: 100vh; border-top: 1px solid #111; }
+        .contact-container { width: 80%; max-width: 1400px; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; }
+        .contact-title { font-size: 80px; font-weight: 800; color: #fff; letter-spacing: -2px; }
+        
+        .sns-icons { display: flex; gap: 30px; }
+        .sns-btn {
+            width: 80px; height: 80px; border-radius: 50%; background-color: #2E5CFF;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; transition: all 0.3s ease; text-decoration: none; border: none;
+        }
+        .sns-btn svg { width: 40px; height: 40px; fill: #fff; transition: fill 0.3s ease; }
+        .sns-btn:hover { background-color: #ffffff; transform: scale(1.1); }
+        .sns-btn:hover svg { fill: #2E5CFF; }
+
+    </style>
+</head>
+<body>
+
+    <div id="page-container">
+        <section id="main">
+            <h1>AI MEDIA</h1>
+            <h2>AI GENERATED ART PORTFOLIO</h2>
+            <div class="menu">
+                <div class="menu-btn" onclick="moveToSection(1)"><span>About me</span></div>
+                <div class="menu-btn" onclick="moveToSection(2)"><span>Character Project</span></div>
+                <div class="menu-btn" onclick="moveToSection(3)"><span>15sec AD video Project</span></div>
+                <div class="menu-btn" onclick="moveToSection(4)"><span>Contact</span></div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="about-box">
+                <div class="about-left">
+                    <h2>About me</h2>
+                    
+                    <div class="about-desc">
+                        <span class="highlight-blue">AI</span>를 활용한 콘텐츠로<br>
+                        다양한 경험을 <span class="highlight-blue">제작</span>하고 <span class="highlight-blue">디자인</span>합니다.
+                    </div>
+
+                    <a href="https://my-portfolio-site-wj8d.vercel.app/" target="_blank" class="profile-btn">
+                        프로필 보기 &nbsp; ⟶
+                    </a>
+
+                    <div class="about-footer">
+                        <div class="ksu-bg">KSU</div>
+                        <div class="footer-text">경성대학교 미디어콘텐츠학과 허태웅</div>
+                    </div>
+                </div>
+
+                <div class="about-right">
+                    <div class="process-box">콘텐츠</div><div class="plus-icon">+</div>
+                    <div class="process-box">디자인</div><div class="plus-icon">+</div>
+                    <div class="process-box">스토리</div><div class="plus-icon">+</div>
+                    <div class="process-box">AI</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="character">
+            <div class="char-box">
+                <div class="char-left" id="slider-area">
+                    <img id="char-img" src="https://via.placeholder.com/600x800/111/fff?text=Character+1" class="slide-img" alt="Character Image">
+                    <div class="slider-dots">
+                        <div class="dot active" data-index="0"></div>
+                        <div class="dot" data-index="1"></div>
+                        <div class="dot" data-index="2"></div>
+                        <div class="dot" data-index="3"></div>
+                        <div class="dot" data-index="4"></div>
+                    </div>
+                </div>
+                <div class="char-right">
+                    <div class="char-title">About <span class="rei-gradient">레이(レイ / Rei)</span></div>
+                    <div class="char-sub-title">:: 캐릭터 소개</div>
+                    <div class="char-desc">레이는 조용하고 내성적인 소녀입니다. 감정이 제거되는 세상에서
+왜 인지 모르게 미약한 감정을 가졌으나 이를 숨기고 살아갑니다.
+감정이라는 것을 알아가며 스스로를 꾸미게 되고, 눈동자의 활기, 머리색의 변화를 통해 스스로의 색을 찾아가는 캐릭터입니다.
+감정을 배워 후의 레이는 츤데레적인 성격이 있으며, 조용한 것과 다르게
+귀여운 걸 보면 참지 못하는 갭모에를 가지고 있습니다. 벌레 같은 징그러운 것을 매우 싫어합니다.</div>
+                    <div class="char-sub-title">:: 세계관</div>
+                    <div class="char-desc">레이가 살고 있는 세계는 감정이 결여되어 있는 세상입니다.
+인류는 태어나면서 인위적으로 감정이라는 요소를 제거당하고 로봇처럼 살아갑니다.
+자유의지 따윈 없으며 오직 정해진 일정과 정해진 장소에서 살아갑니다.
+레이도 마찬가지였습니다. 하지만 레이는 자신이 성장하면 할 수록 자신에게서 알 수 없는 것이 존재한다는 것을
+미약하지만 무의식적으로 느꼈습니다. 과거 감정이라는 것을 제거할 때 이상이 존재했던 걸까요?
+그런 레이는 자신이 가진 이 특이점을 드러내지 않고 감추며 조용히 살아가고 있었습니다.
+한편으로는 자신이 가진 이것이 무엇인지 너무나 궁금해졌습니다.
+회색빛만이 감도는 도시에서 살아가던 레이는 집으로 돌아왔습니다.
+그리고 레이는 늘 별 생각 없이 지나갔던 "들어가지 마시오" 라고 적힌 방문을 보게 됩니다.
+그곳은 늘 부모님이 레이에게 들어가지 말라고 강조했던 곳입니다.
+하지만 레이는 일반적인 사람들과 달랐기에 순간적인 호기심으로 그곳을 들어가게 됩니다.
+그곳에는 여태껏 본 적 없는 기계 장치가 있었고 레이는 그 기계장치를 작동시킵니다.
+그러자 섬광 같은 빛이 터져나왔고 레이는 눈부신 빛에 의해 눈을 감습니다.
+눈을 뜨자 레이는 다른 곳에 서 있었고 그곳에서 당신을 만나게 됩니다.
+레이는 얼떨결에 돌아가는 방법을 찾기 까지 당신과 지내게 되고 당신을 통해서 점점 감정이라는 것을 배워가기 시작합니다.</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="video">
+            <div class="video-box">
+                <div class="video-title">AI Generated 15 Sec AD</div>
+                <video class="video-player" controls>
+                    <source src="ad_video.mp4" type="video/mp4">
+                    비디오를 지원하지 않는 브라우저입니다.
+                </video>
+            </div>
+        </section>
+        
+        <section id="contact">
+            <div class="contact-container">
+                <div class="contact-title">Contact</div>
+                
+                <div class="sns-icons">
+                    <a href="https://www.instagram.com/ys_nyang/" target="_blank" class="sns-btn" title="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+
+                    <div class="sns-btn" onclick="copyText('did20031@naver.com', '이메일')" title="이메일 복사">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+
+                    <div class="sns-btn" onclick="copyText('ys_nyang', '디스코드 ID')" title="디스코드 ID 복사">
+                        <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.419-2.1568 2.419zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.419-2.1568 2.419z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /* --- 풀 페이지 스크롤 & 메뉴 버튼 효과 --- */
+        let currentSection = 0; const totalSections = 5; let isScrolling = false; const container = document.getElementById('page-container');
+        window.addEventListener('wheel', (e) => { if (isScrolling) return; if (e.deltaY > 0) { if (currentSection < totalSections - 1) moveToSection(currentSection + 1); } else { if (currentSection > 0) moveToSection(currentSection - 1); } });
+        function moveToSection(index) { isScrolling = true; currentSection = index; container.style.transform = `translateY(-${index * 100}vh)`; setTimeout(() => { isScrolling = false; }, 800); }
+        document.querySelectorAll('.menu-btn').forEach(btn => { btn.addEventListener('mousemove', (e) => { const rect = btn.getBoundingClientRect(); btn.style.setProperty('--x', (e.clientX - rect.left) + 'px'); btn.style.setProperty('--y', (e.clientY - rect.top) + 'px'); }); });
+
+        /* --- 캐릭터 슬라이드 --- */
+        const images = [ "char1.png", "char2.png", "char3.png", "char4.png", "char5.png" ];
+        let imgIndex = 0; const imgElement = document.getElementById('char-img'); const dots = document.querySelectorAll('.dot'); const sliderArea = document.getElementById('slider-area'); let slideInterval;
+        function changeImage() { imgIndex = (imgIndex + 1) % images.length; updateSlider(); }
+        function updateSlider() { imgElement.src = images[imgIndex]; dots.forEach((dot, index) => { dot.classList.remove('active'); void dot.offsetWidth; if (index === imgIndex) { dot.classList.add('active'); } }); }
+        dots.forEach((dot, index) => { dot.addEventListener('click', () => { imgIndex = index; updateSlider(); stopSlide(); startSlide(); }); });
+        function startSlide() { slideInterval = setInterval(changeImage, 5000); }
+        function stopSlide() { clearInterval(slideInterval); }
+        sliderArea.addEventListener('mouseenter', stopSlide); sliderArea.addEventListener('mouseleave', startSlide);
+        startSlide(); updateSlider();
+
+        /* --- 텍스트 복사 --- */
+        function copyText(text, label) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert(label + "(이)가 복사되었습니다! \n" + text);
+            });
+        }
+    </script>
+</body>
+</html>
